@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!--
+      Reusable Header Fragment with Navigation
+    -->
+    <div th:fragment="header(title)">
+        <header>
+            <div class="header-left">
+                <img id="company-logo" th:src="@{/images/logo.png}" alt="Company Logo">
+                <h1 th:text="${title}">Default Title</h1>
+            </div>
+            <nav>
+                <a th:href="@{/}" th:class="${title == 'Monthly Spending Report'} ? 'active' : ''">Report</a>
+                <a th:href="@{/expenses}" th:class="${title == 'Expense Tracker'} ? 'active' : ''">Transactions</a>
+                <a th:href="@{/new}" th:class="${title == 'Add Expense'} ? 'active' : ''">Add Expense</a>
+            </nav>
+        </header>
+        <style>
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 2rem;
+                background-color: #fff;
+                border-bottom: 1px solid #e9ecef;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                width: 100%;
+                box-sizing: border-box;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+            .header-left {
+                display: flex;
+                align-items: center;
+            }
+            #company-logo {
+                width: 50px;
+                height: auto;
+                margin-right: 15px;
+            }
+            header h1 {
+                margin: 0;
+                font-size: 1.5rem;
+                color: #343a40;
+                font-weight: 600;
+            }
+            nav {
+                display: flex;
+                gap: 20px;
+            }
+            nav a {
+                text-decoration: none;
+                color: #555;
+                font-weight: 500;
+                font-size: 1rem;
+                transition: color 0.3s;
+            }
+            nav a:hover {
+                color: #3498db;
+            }
+            nav a.active {
+                color: #3498db;
+                font-weight: 700;
+                border-bottom: 2px solid #3498db;
+            }
+            /* Responsive adjustments */
+            @media (max-width: 768px) {
+                header {
+                    flex-direction: column;
+                    padding: 1rem;
+                }
+                nav {
+                    margin-top: 1rem;
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+        </style>
+    </div>
+</body>
+</html>
